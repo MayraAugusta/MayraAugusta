@@ -1,82 +1,56 @@
--- Extensão do projeto store-database
--- Objetivo: ligar vendas a produtos e registrar a data, para permitir análises.
--- ATENÇÃO: não testei estas consultas. Rode no pgAdmin com dados de exemplo
--- e ajuste os nomes se o seu store.sql for diferente.
+# Olá, eu sou a Mayra Augusta 👋
 
--- 1) Data da venda e itens da venda ------------------------------------------
-ALTER TABLE sales ADD COLUMN IF NOT EXISTS sale_date DATE DEFAULT CURRENT_DATE;
+### Analista de Dados Júnior | SQL • Power BI • Python
 
-CREATE TABLE IF NOT EXISTS sales_items (
-    id_item     SERIAL PRIMARY KEY,
-    sale_id     INTEGER NOT NULL REFERENCES sales(id_sales),
-    product_id  INTEGER NOT NULL REFERENCES products(id_product),
-    quantity    INTEGER NOT NULL CHECK (quantity > 0)
-);
+> Transformo dados em respostas claras para decisões de negócio.
 
--- 2) Faturamento por categoria (JOIN + GROUP BY) ------------------------------
-SELECT p.category,
-       SUM(p.price::numeric * si.quantity) AS revenue
-FROM sales_items si
-JOIN products p ON p.id_product = si.product_id
-GROUP BY p.category
-ORDER BY revenue DESC;
+![SQL](https://img.shields.io/badge/SQL-PostgreSQL%20%7C%20MySQL-336791?logo=postgresql&logoColor=white)
+![Power BI](https://img.shields.io/badge/Power%20BI-DAX%20%7C%20Power%20Query-F2C811?logo=powerbi&logoColor=black)
+![Python](https://img.shields.io/badge/Python-Pandas%20%7C%20Matplotlib-3776AB?logo=python&logoColor=white)
+![Excel](https://img.shields.io/badge/Excel-Tabelas%20din%C3%A2micas-217346?logo=microsoftexcel&logoColor=white)
 
--- 3) Ranking de vendedores por faturamento -----------------------------------
-SELECT s.sel_name,
-       COUNT(DISTINCT sa.id_sales)                  AS total_sales,
-       SUM(p.price::numeric * si.quantity)          AS revenue
-FROM sales sa
-JOIN sellers s       ON s.id_seller   = sa.seller_id
-JOIN sales_items si  ON si.sale_id    = sa.id_sales
-JOIN products p      ON p.id_product  = si.product_id
-GROUP BY s.sel_name
-ORDER BY revenue DESC;
+## 👩‍💻 Sobre mim
 
--- 4) Ticket médio por venda (CTE) --------------------------------------------
-WITH sale_totals AS (
-    SELECT si.sale_id,
-           SUM(p.price::numeric * si.quantity) AS total
-    FROM sales_items si
-    JOIN products p ON p.id_product = si.product_id
-    GROUP BY si.sale_id
-)
-SELECT ROUND(AVG(total), 2) AS average_ticket
-FROM sale_totals;
+Sou graduada em **Sistemas de Informação** (Uninove, 2026) e vou iniciar **Tecnologia em Banco de Dados: Análise, Mineração e Engenharia de Dados** no Mackenzie (2027).
 
--- 5) Top 3 produtos de cada categoria (função de janela) ---------------------
-WITH product_revenue AS (
-    SELECT p.category,
-           p.prod_name,
-           SUM(p.price::numeric * si.quantity) AS revenue
-    FROM sales_items si
-    JOIN products p ON p.id_product = si.product_id
-    GROUP BY p.category, p.prod_name
-)
-SELECT *
-FROM (
-    SELECT category,
-           prod_name,
-           revenue,
-           RANK() OVER (PARTITION BY category ORDER BY revenue DESC) AS position
-    FROM product_revenue
-) ranked
-WHERE position <= 3
-ORDER BY category, position;
+Antes de analisar dados, trabalhei com eles na ponta: na Folha de S. Paulo acompanhei pagamentos, transações Pix e pendências de clientes, mantendo controles em Excel. Hoje uso essa vivência para fazer perguntas melhores aos dados, com foco em **SQL**, **dashboards em Power BI** e **análise para apoiar decisões**.
 
--- 6) Faturamento mensal e variação sobre o mês anterior ----------------------
-WITH monthly AS (
-    SELECT DATE_TRUNC('month', sa.sale_date) AS month,
-           SUM(p.price::numeric * si.quantity) AS revenue
-    FROM sales sa
-    JOIN sales_items si ON si.sale_id   = sa.id_sales
-    JOIN products p     ON p.id_product = si.product_id
-    GROUP BY DATE_TRUNC('month', sa.sale_date)
-)
-SELECT month,
-       revenue,
-       ROUND(
-           (revenue - LAG(revenue) OVER (ORDER BY month))
-           / NULLIF(LAG(revenue) OVER (ORDER BY month), 0) * 100, 1
-       ) AS variation_pct
-FROM monthly
-ORDER BY month;
+## 🛠️ Tecnologias
+
+| Área | Ferramentas |
+|---|---|
+| **Consulta e bancos de dados** | SQL, PostgreSQL, MySQL, pgAdmin |
+| **BI e visualização** | Power BI, DAX, Power Query, Excel |
+| **Análise com código** | Python, Pandas, Matplotlib |
+| **Versionamento** | Git, GitHub |
+
+## 📊 Projetos em destaque
+
+### 1. [Análise de queda de 18% no faturamento (e-commerce)](https://github.com/MayraAugusta/analise-ecommerce-powerbi)
+- **Pergunta:** por que o faturamento caiu 18%?
+- **O que fiz:** dashboard em Power BI com receita, pedidos, ticket médio e visitas.
+- **O que encontrei:** o ticket médio ficou estável, e a queda das visitas é o principal fator. O Google é o principal canal de aquisição.
+- **Recomendações:** reforçar marketing, otimizar campanhas no Google, testar novos canais e investigar onde os usuários abandonam a compra.
+
+### 2. [Banco de dados de loja (PostgreSQL)](https://github.com/MayraAugusta/store-database)
+- **O que fiz:** modelagem relacional com 4 tabelas (clientes, vendedores, produtos e vendas), diagrama e script SQL.
+- **Tecnologias:** PostgreSQL 17 e pgAdmin 4.
+
+### 3. [Cyber Dashboard](https://github.com/MayraAugusta/cyber-dashboard)
+- Painel interativo em Python para visualização de dados de segurança.
+
+### 4. [Auditor de Senhas](https://github.com/MayraAugusta/password-auditor)
+- Ferramenta em Python que verifica a segurança de senhas.
+
+### Também desenvolvo (Java)
+- [Acordo Certo](https://github.com/MayraAugusta/acordo-certo.): sistema de clientes e dívidas com Java, Spring Boot, JPA e interface web.
+
+## 🎯 Objetivo
+
+Busco minha primeira oportunidade como **Analista de Dados Júnior**, em ambiente presencial, híbrido ou remoto, onde eu possa transformar dados em insights e continuar evoluindo tecnicamente.
+
+## 📫 Contato
+
+- 💼 [LinkedIn](https://www.linkedin.com/in/mayra-augusto-171aba376)
+- ✉️ augusta.mayra@icloud.com
+- 📍 Embu das Artes, SP
