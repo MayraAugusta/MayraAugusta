@@ -39,11 +39,6 @@ Antes de analisar dados, trabalhei com eles na ponta: na Folha de S. Paulo acomp
 ### 3. [Cyber Dashboard](https://github.com/MayraAugusta/cyber-dashboard)
 - Painel interativo em Python para visualização de dados de segurança.
 
-### 4. [Auditor de Senhas](https://github.com/MayraAugusta/password-auditor)
-- Ferramenta em Python que verifica a segurança de senhas.
-
-### Também desenvolvo (Java)
-- [Acordo Certo](https://github.com/MayraAugusta/acordo-certo.): sistema de clientes e dívidas com Java, Spring Boot, JPA e interface web.
 
 ## 🎯 Objetivo
 
